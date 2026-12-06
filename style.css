@@ -1,0 +1,149 @@
+:root {
+  --pink: #fdc6e1;
+  --dark-pink: #b7738b;
+  --light-pink: #e5abc2;
+  --white: #fff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh; /* fits phones with browser toolbars */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Press Start 2P", "Courier New", monospace;
+  color: var(--dark-pink);
+  /* plain soft pink */
+  background: var(--light-pink);
+}
+
+main {
+  text-align: center;
+  margin: 16px;
+  padding: 28px 20px;
+  background: var(--white);
+  border: 6px solid var(--dark-pink);
+  box-shadow: 10px 10px 0 var(--pink);
+}
+
+h1 {
+  font-size: clamp(1rem, 5.5vmin, 2.2rem);
+  line-height: 1.5;
+  color: var(--pink);
+  text-shadow: 3px 3px 0 var(--light-pink);
+}
+
+#status {
+  margin: 20px 0;
+  font-size: clamp(0.8rem, 2.8vmin, 1.2rem);
+}
+
+#board {
+  /* fits the screen width and height, up to 160px per square */
+  --size: min(160px, calc((100vw - 100px) / 3), calc((100vh - 320px) / 3));
+  display: grid;
+  grid-template-columns: repeat(3, var(--size));
+  grid-template-rows: repeat(3, var(--size));
+  gap: 8px;
+  justify-content: center;
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background: var(--white);
+  border: 4px solid var(--pink);
+  box-shadow: inset -5px -5px 0 var(--light-pink);
+  cursor: pointer;
+  touch-action: manipulation; /* no double-tap zoom */
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* hover only with a mouse, so it doesn't stick after a tap */
+@media (hover: hover) {
+  .cell:not(.win):hover {
+    background: #fff0f7;
+  }
+}
+
+.cell img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  image-rendering: pixelated; /* keeps pixel art sharp */
+}
+
+.cell.win {
+  background: var(--light-pink); /* light, so pink X and O images stay visible */
+  border-color: var(--dark-pink);
+  box-shadow: none;
+}
+
+#restart {
+  margin-top: 24px;
+  padding: 14px 22px;
+  font-family: inherit;
+  font-size: clamp(0.8rem, 2.4vmin, 1rem);
+  touch-action: manipulation;
+  color: var(--white);
+  background: var(--pink);
+  border: 4px solid var(--dark-pink);
+  box-shadow: 5px 5px 0 var(--dark-pink);
+  cursor: pointer;
+}
+
+#restart:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+
+/* phones held sideways: text on the left, board on the right */
+@media (orientation: landscape) and (max-height: 500px) {
+  main {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 24px;
+    align-content: center;
+    align-items: center;
+    margin: 8px;
+    padding: 12px 20px;
+  }
+
+  h1 {
+    font-size: 1rem;
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  #status {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  #restart {
+    grid-column: 1;
+    grid-row: 3;
+    justify-self: center;
+    margin-top: 0;
+  }
+
+  #board {
+    --size: min(110px, calc((100vh - 80px) / 3));
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+}
+
+/* makes only the X bigger: raise or lower these to adjust */
+.cell img[alt="X"] {
+  width: 85%;
+  height: 85%;
+}
